@@ -1,47 +1,44 @@
 #include <iostream>
 #include <vector>
+#include <utility>
 using namespace std;
 
-vector<int> nums = {9, 3, 7, 5, 6, 4, 8, 2};
-
-void merge(int l, int mid, int h){
-    int i = l, j = mid + 1;
+void merge(vector<int> &a, int left, int mid, int right){
     vector<int> temp;
-    while(i <= mid && j <= h){
-        if(nums[i] < nums[j]){
-            temp.push_back(nums[i++]);
+    int i = left, j = mid+1;
+    while(i <= mid && j <= right){
+        if(a[i] <= a[j]){
+            temp.push_back(a[i++]);
         }
         else{
-            temp.push_back(nums[j++]);
+            temp.push_back(a[j++]);
         }
     }
-    for( ; i <= mid; i++){
-        temp.push_back(nums[i]);
+    while(i <= mid){
+        temp.push_back(a[i++]);
     }
-    for( ; j <= h; j++){
-        temp.push_back(nums[j]);
+    while(j <= right){
+        temp.push_back(a[j++]);
     }
-
-    for(int i = l, k = 0; i <= h; i++, k++){
-        nums[i] = temp[k];
+    for(int i = left ; i <= right ; i++){
+        a[i] = temp[i-left];
     }
 }
 
-void mergeSort(int l, int h){
-    if(l < h){
-        int mid = (l + h) / 2;
-        mergeSort(l, mid);
-        mergeSort(mid + 1, h);
-        merge(l, mid , h);
+void mergeSort(vector<int> &a, int left, int right){
+    if(left < right){
+        int mid = (left + right)/2;
+        mergeSort(a, left, mid);
+        mergeSort(a, mid+1, right);
+        merge(a, left, mid, right);
     }
 }
 
 int main(){
-    int l = 0, h = nums.size()-1;
-    mergeSort(l, h);
-    for(int i = 0; i <= h; i++){
-        cout<<nums[i]<<endl;
+    vector<int> nums = {3, 2, 7, 5, 10, 9};
+    mergeSort(nums, 0, nums.size()-1);
+    for(auto num : nums){
+        cout<<num<<" ";
     }
-
     return 0;
 }
