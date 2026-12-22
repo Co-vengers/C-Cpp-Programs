@@ -116,6 +116,14 @@ public:
         r = height(root -> right);
         return max(l, r) + 1;
     }
+
+    int countLeafNodes(TreeNode* root){
+        if(root == nullptr)
+            return 0;
+        if(!root -> left && !root -> right)
+            return 1;
+        return countLeafNodes(root -> left) + countLeafNodes(root -> right);
+    }
 };
 
 int main() {
@@ -145,6 +153,8 @@ int main() {
     cout<<"No. of total nodes in tree: "<<sol.countTotalNodes(root)<<endl;
 
     cout<<"Height of tree: "<<sol.height(root)<<endl;
+
+    cout<<"No. of leaf nodes in tree: "<<sol.countLeafNodes(root)<<endl;
 
     return 0;
 }
